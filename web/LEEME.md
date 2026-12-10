@@ -23,8 +23,9 @@ Cada uno de los 300 títulos tiene su propia portada ilustrada en `img/`
 (generadas sin internet ni material con derechos).
 
 Al hacer clic en una tarjeta se abre la ficha con la sinopsis, la afinidad
-estimada y el detalle de por qué se recomienda. El botón «Reproducir» muestra
-una vista previa simulada.
+estimada y el detalle de por qué se recomienda. El botón «Reproducir» abre un
+tráiler conceptual de 20 segundos: anima el arte del título y tiene controles
+de pausa y avance. El prototipo no incluye video licenciado.
 
 ## De dónde salen los datos
 

@@ -27,6 +27,9 @@ El motor se entrena con un catálogo sintético de **300 películas**, **400 usu
 - **El motor**: métricas del ranking, pesos de la fusión y explicación del proceso.
 - **Nueve perfiles de prueba**: al cambiar de perfil se recalculan la portada y todas las filas.
 - **300 portadas ilustradas** generadas por código, sin internet ni material con derechos.
+- **Reproducir**: tráiler conceptual de 20 segundos que anima el arte del título, con pausa y avance. No hay video licenciado: el catálogo es sintético.
+
+![Tráiler conceptual](docs/capturas/reproductor.png)
 
 Se abre con doble clic en `web/index.html`; no necesita servidor, instalación ni conexión.
 

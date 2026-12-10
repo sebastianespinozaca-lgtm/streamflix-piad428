@@ -1058,6 +1058,19 @@ button {
   .modal-cuerpo {
     padding: 22px;
   }
+
+  .player {
+    min-height: 440px;
+  }
+
+  .player-centro {
+    padding: 34px 22px;
+  }
+
+  .player-play {
+    width: 72px;
+    height: 72px;
+  }
 }
 
 /* ---------------------------------------------------------------- pie */
@@ -1204,10 +1217,10 @@ button {
 
 .player {
   position: relative;
-  min-height: 460px;
+  min-height: 500px;
   display: grid;
   place-items: center;
-  background: linear-gradient(150deg, var(--c1), var(--c2));
+  background: #05050a;
   border-radius: 18px;
   overflow: hidden;
 }
@@ -1218,8 +1231,18 @@ button {
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(70% 60% at 30% 20%, rgba(255, 255, 255, 0.12), transparent 60%),
-    linear-gradient(0deg, rgba(3, 3, 6, 0.85), rgba(3, 3, 6, 0.25) 65%);
+    radial-gradient(90% 75% at 50% 38%, transparent 28%, rgba(4, 4, 9, 0.5) 100%),
+    linear-gradient(0deg, rgba(4, 4, 9, 0.9) 0%, rgba(4, 4, 9, 0.1) 55%, rgba(4, 4, 9, 0.34) 100%);
+}
+
+.player::after {
+  content: "";
+  position: absolute;
+  inset: -30% -10%;
+  z-index: 1;
+  background: linear-gradient(112deg, transparent 42%, rgba(255, 255, 255, 0.06) 50%, transparent 58%);
+  animation: barrido 9s ease-in-out infinite;
+  pointer-events: none;
 }
 
 .player-foto {
@@ -1229,35 +1252,62 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: brightness(0.6) saturate(1.1);
+  object-position: 50% 38%;
+  filter: brightness(0.8) saturate(1.12);
+  animation: kenburns 22s ease-in-out infinite alternate;
+}
+
+.player.pausado .player-foto,
+.player.pausado::after {
+  animation-play-state: paused;
 }
 
 .player-centro {
   position: relative;
   z-index: 2;
   text-align: center;
-  padding: 40px;
-  width: min(520px, 100%);
+  padding: 44px 36px;
+  width: min(560px, 100%);
+}
+
+.player-marca {
+  margin: 0 0 14px;
+  color: var(--naranja);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+}
+
+.player-meta {
+  margin: 0 0 24px;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 0.8rem;
 }
 
 .player-play {
-  width: 78px;
-  height: 78px;
-  margin: 0 auto 22px;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 26px;
+  padding: 0;
+  border: 0;
   border-radius: 50%;
   background: #fff;
   color: #0a0a12;
   display: grid;
   place-items: center;
+  cursor: pointer;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
-  animation: pulso 2.2s ease-in-out infinite;
+  transition: transform 0.2s ease;
+}
+
+.player-play:hover {
+  transform: scale(1.06);
 }
 
 .player-play svg {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   fill: currentColor;
-  margin-left: 4px;
 }
 
 .player-centro h2 {
@@ -1266,17 +1316,12 @@ button {
   letter-spacing: -0.5px;
 }
 
-.player-centro p {
-  margin: 0 0 22px;
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 0.86rem;
-}
-
 .player-barra {
-  height: 5px;
+  height: 6px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.22);
   overflow: hidden;
+  cursor: pointer;
 }
 
 .player-barra i {
@@ -1284,17 +1329,34 @@ button {
   height: 100%;
   width: 0;
   border-radius: inherit;
-  background: linear-gradient(90deg, #fff, var(--naranja));
-  animation: avance 6s linear forwards;
+  background: linear-gradient(90deg, var(--naranja), #fff);
 }
 
-@keyframes avance {
-  from { width: 0; }
-  to { width: 100%; }
+.player-tiempo {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.66);
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
 }
 
-@keyframes pulso {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.05); }
+.player-nota {
+  margin: 18px 0 0;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.7rem;
+  line-height: 1.55;
+}
+
+@keyframes kenburns {
+  from { transform: scale(1.01) translate3d(-0.8%, 0.8%, 0); }
+  to { transform: scale(1.13) translate3d(1.2%, -1.2%, 0); }
+}
+
+@keyframes barrido {
+  0% { transform: translateX(-18%); opacity: 0; }
+  40% { opacity: 0.9; }
+  90% { opacity: 0.5; }
+  100% { transform: translateX(18%); opacity: 0; }
 }
 

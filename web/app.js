@@ -508,27 +508,119 @@ function abrirDetalle(id) {
   document.body.style.overflow = "hidden";
 }
 
+/* Reproductor de "trailer conceptual": el catalogo es sintetico, asi que no
+   hay video real. Se anima el arte del titulo y se simula la reproduccion. */
+
+let reproductor = null;
+
+const ICONO_PAUSA = '<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+const ICONO_PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+const ICONO_REPETIR = '<svg viewBox="0 0 24 24"><path d="M12 4V1L7 6l5 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-8z"/></svg>';
+
+function reloj(seg) {
+  const s = Math.max(0, Math.floor(seg));
+  return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+}
+
 function reproducir(id) {
   const p = porId.get(id);
   if (!p) return;
+  pararReproductor();
   const [c1, c2] = paleta(p.genero);
   CAJA.innerHTML = `
-    <div class="player" style="--c1:${c1};--c2:${c2}">
+    <div class="player" id="player" style="--c1:${c1};--c2:${c2}">
       <img class="player-foto" src="img/p${p.id}.jpg" alt="" onerror="this.remove()">
       <button class="modal-cerrar" data-cerrar aria-label="Cerrar">✕</button>
       <div class="player-centro">
-        <div class="player-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <p class="player-marca">STREAMFLIX ORIGINAL · TRÁILER CONCEPTUAL</p>
         <h2>${esc(p.titulo)}</h2>
-        <p>Vista previa · ${duracion(p)}</p>
-        <div class="player-barra"><i></i></div>
+        <p class="player-meta">${esc(p.genero)} · ${p.anio} · ${duracion(p)}</p>
+        <button class="player-play" data-play aria-label="Pausar tráiler"></button>
+        <div class="player-barra" data-barra><i></i></div>
+        <div class="player-tiempo"><span data-transcurrido>0:00</span><span>0:20</span></div>
+        <p class="player-nota">Clip simulado con el arte del título. El prototipo no incluye video licenciado.</p>
       </div>
     </div>`;
   MODAL.classList.add("abierto");
   MODAL.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
+  montarReproductor();
+}
+
+function montarReproductor() {
+  const player = CAJA.querySelector("#player");
+  if (!player) return;
+  const boton = player.querySelector("[data-play]");
+  const barra = player.querySelector("[data-barra]");
+  const relleno = barra.querySelector("i");
+  const tiempo = player.querySelector("[data-transcurrido]");
+  const DURACION = 20;
+  const est = { t: 0, on: true, timer: null };
+  reproductor = est;
+
+  const pintar = () => {
+    relleno.style.width = (est.t / DURACION * 100) + "%";
+    tiempo.textContent = reloj(est.t);
+  };
+
+  const icono = () => {
+    const fin = est.t >= DURACION - 0.05;
+    boton.innerHTML = fin ? ICONO_REPETIR : (est.on ? ICONO_PAUSA : ICONO_PLAY);
+    boton.setAttribute("aria-label",
+      fin ? "Repetir tráiler" : (est.on ? "Pausar tráiler" : "Reproducir tráiler"));
+    player.classList.toggle("pausado", !est.on);
+  };
+
+  const parar = () => {
+    if (est.timer) { clearInterval(est.timer); est.timer = null; }
+  };
+
+  const andar = () => {
+    parar();
+    if (!est.on) return;
+    est.timer = setInterval(() => {
+      est.t += 0.1;
+      if (est.t >= DURACION) { est.t = DURACION; est.on = false; parar(); }
+      pintar();
+      icono();
+    }, 100);
+  };
+
+  const alternar = () => {
+    if (est.t >= DURACION - 0.05) {
+      est.t = 0;
+      est.on = true;
+      pintar();
+      icono();
+      andar();
+      return;
+    }
+    est.on = !est.on;
+    icono();
+    if (est.on) andar(); else parar();
+  };
+
+  boton.addEventListener("click", alternar);
+  barra.addEventListener("click", e => {
+    const r = barra.getBoundingClientRect();
+    est.t = Math.min(DURACION, Math.max(0, (e.clientX - r.left) / r.width * DURACION));
+    pintar();
+    icono();
+    if (est.on) andar();
+  });
+
+  pintar();
+  icono();
+  andar();
+}
+
+function pararReproductor() {
+  if (reproductor && reproductor.timer) clearInterval(reproductor.timer);
+  reproductor = null;
 }
 
 function cerrarModal() {
+  pararReproductor();
   MODAL.classList.remove("abierto");
   MODAL.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
