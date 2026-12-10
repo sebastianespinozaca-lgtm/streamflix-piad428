@@ -1,0 +1,45 @@
+﻿==================================================================
+  StreamRec ┬À motor de recomendacion para StreamFlix
+  SENATI ┬À PIAD-428 ┬À Inteligencia Artificial con ML en Java
+==================================================================
+[1/5] Generando dataset sintetico (semilla 42)... OK  400 usuarios, 300 peliculas, 12984 calificaciones
+      Entrenamiento: 10544   Prueba: 2440
+[2/5] Entrenando filtrado colaborativo (SVD, 16 factores)... OK  RMSE train 0.959 | test 1.033
+[3/5] Construyendo modelo de contenido (TF-IDF)... OK  115 terminos
+[4/5] Entrenando arbol de decision (C4.5)... OK  profundidad 6, 10544 ejemplos
+[5/5] Evaluando en el 20 % de retencion... OK  396 usuarios evaluados
+
+==================================================================
+  METRICAS (top-10, 20 % de retencion)
+==================================================================
+                         POPULARIDAD      HIBRIDO          MEJORA
+  Precision@10           0.019            0.097            +414.7 %
+  NDCG@10                0.045            0.211            +372.0 %
+  Cobertura catalogo     0.060            0.773            +1188.9 %
+  RMSE (test)            1.033
+
+  Pesos de la fusion: 0.450 colaborativo + 0.350 contenido + 0.200 arbol
+
+==================================================================
+  RECOMENDACIONES PARA RICARDO MENDOZA (#42, M├ëXICO, TABLET)
+  Generos favoritos: Romance, Western, Animaci├│n, Biogr├ífico
+==================================================================
+  #   TITULO                                       GENERO               ANIO   PUNTAJE
+  1   Un nuevo silencio sin retorno                Romance              2001   0.805
+  2   El perdido invierno del norte                Animaci├│n            2004   0.792
+  3   El gran viaje de la ciudad                   Romance              2002   0.770
+  4   Un peque├▒o fuego en llamas                   Western              2018   0.747
+  5   El viejo invierno del sur                    Animaci├│n            1997   0.737
+  6   El eterno fuego sin retorno                  Romance              2011   0.736
+  7   El secreto silencio de acero                 Romance              1996   0.733
+  8   Un nuevo c├│digo en llamas                    Animaci├│n            1980   0.717
+  9   El eterno invierno de acero                  Romance              2022   0.704
+  10  El viejo eco en llamas                       Western              2009   0.691
+
+  Explicacion: 45 % afinidad con usuarios parecidos, 35 % parecido con
+  lo que ya viste y 20 % contexto; luego se aplica diversidad MMR.
+
+  Nota: el informe reporta la simulacion A/B del caso (P@10 0,081 -> 0,231).
+  Esta corrida es una evaluacion offline sobre el 20 % de retencion:
+  sirve para verificar el pipeline, no para replicar esas cifras.
+==================================================================
